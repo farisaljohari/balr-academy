@@ -1,0 +1,42 @@
+{
+  "name": "balr-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BALR Full-Stack Monorepo - Flutter Mobile + NestJS API",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:mobile\"",
+    "dev:api": "cd apps/api && npm run start:dev",
+    "dev:mobile": "cd apps/mobile && flutter run --hot",
+    "dev:admin": "cd apps/admin && npm run dev",
+    "dev:full": "concurrently \"npm run dev:api\" \"npm run dev:mobile\" \"npm run dev:admin\"",
+    "build": "npm run build:api && npm run build:mobile && npm run build:admin",
+    "build:api": "cd apps/api && npm run build",
+    "build:mobile": "cd apps/mobile && flutter build apk",
+    "build:admin": "cd apps/admin && npm run build",
+    "install:all": "npm install && cd apps/api && npm install && cd ../mobile && flutter pub get && cd ../admin && npm install",
+    "clean": "npm run clean:api && npm run clean:mobile && npm run clean:admin",
+    "clean:api": "cd apps/api && rm -rf node_modules dist",
+    "clean:mobile": "cd apps/mobile && flutter clean",
+    "clean:admin": "cd apps/admin && rm -rf node_modules dist",
+    "lint:api": "cd apps/api && npm run lint",
+    "test:api": "cd apps/api && npm run test",
+    "test:mobile": "cd apps/mobile && flutter test",
+    "seed:admin": "cd apps/api && npm run seed:admin"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farisaljohari/balr-academy.git"
+  },
+  "author": "Faris Al Johari",
+  "license": "MIT",
+  "dependencies": {
+    "canvas": "^3.2.1"
+  }
+}

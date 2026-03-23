@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BALR Notification Preview (Final)</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 50px;
+  }
+  h2 {
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: -30px;
+  }
+
+  /* Collapsed Banner */
+  .notification-banner {
+    width: 370px;
+    background: rgba(50, 50, 50, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .app-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f5f0e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #8B6914;
+    font-weight: 700;
+  }
+  .banner-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .banner-title {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .banner-body {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .banner-time {
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .banner-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #000;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .banner-image .mini-logo {
+    color: #C9A84C;
+    font-size: 18px;
+    font-weight: 800;
+    font-family: serif;
+  }
+  .banner-image .mini-sparkle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.6);
+  }
+
+  /* Expanded View (Long Press) - iOS default with branded image */
+  .notification-expanded {
+    width: 370px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    background: rgba(50, 50, 50, 0.95);
+  }
+  .expanded-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .expanded-app-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #f5f0e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 9px;
+    color: #8B6914;
+    font-weight: 700;
+  }
+  .expanded-header-text { flex: 1; }
+  .expanded-header-title {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .expanded-header-body {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .expanded-header-time {
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    align-self: flex-start;
+  }
+  .branded-image-container {
+    width: 100%;
+    position: relative;
+  }
+  .branded-image-container canvas {
+    width: 100%;
+    display: block;
+  }
+  .expanded-actions {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .action-btn {
+    color: #0A84FF;
+    font-size: 15px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<h2>Collapsed Banner (what you see first)</h2>
+<div class="notification-banner">
+  <div class="app-icon">BALR</div>
+  <div class="banner-text">
+    <div class="banner-title">Training Reminder</div>
+    <div class="banner-body">You have a "Ball Mastery" session today. Let's go!</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+    <div class="banner-time">now</div>
+    <div class="banner-image">
+      <div class="mini-logo">B</div>
+      <div class="mini-sparkle" style="width:2px;height:2px;top:5px;right:5px;"></div>
+      <div class="mini-sparkle" style="width:1.5px;height:1.5px;top:10px;left:6px;"></div>
+      <div class="mini-sparkle" style="width:2px;height:2px;bottom:8px;right:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<h2>Expanded View (long press)</h2>
+<div class="notification-expanded">
+  <div class="expanded-header">
+    <div class="expanded-app-icon">BALR</div>
+    <div class="expanded-header-text">
+      <div class="expanded-header-title">Training Reminder</div>
+      <div class="expanded-header-body">You have a "Ball Mastery" session today. Let's go!</div>
+    </div>
+    <div class="expanded-header-time">now</div>
+  </div>
+  <div class="branded-image-container">
+    <canvas id="expandedCanvas" width="750" height="420"></canvas>
+  </div>
+  <div class="expanded-actions">
+    <div class="action-btn">View</div>
+    <div class="action-btn">Clear</div>
+  </div>
+</div>
+
+<script>
+function drawBrandedImage(canvas, title, body) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  // Black background
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, w, h);
+
+  // BALR Logo on the right
+  const logoSize = 150;
+  const logoX = w - logoSize - 50;
+  const logoY = (h - logoSize) / 2;
+
+  // Logo circle background
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(logoX + logoSize/2, logoY + logoSize/2, logoSize/2 - 5, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(201, 168, 76, 0.08)';
+  ctx.fill();
+  ctx.restore();
+
+  // Logo text
+  ctx.fillStyle = '#C9A84C';
+  ctx.font = 'bold 48px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('BALR', logoX + logoSize/2, logoY + logoSize/2 - 12);
+  ctx.font = '14px sans-serif';
+  ctx.fillStyle = 'rgba(201, 168, 76, 0.7)';
+  ctx.fillText('SOCCER TRAINING', logoX + logoSize/2, logoY + logoSize/2 + 24);
+
+  // Gold sparkles
+  const sparkles = [
+    {x: 0.72, y: 0.08, r: 6, a: 0.8},
+    {x: 0.65, y: 0.18, r: 4, a: 0.5},
+    {x: 0.82, y: 0.06, r: 8, a: 0.7},
+    {x: 0.88, y: 0.22, r: 5, a: 0.4},
+    {x: 0.60, y: 0.12, r: 4, a: 0.6},
+    {x: 0.80, y: 0.82, r: 5, a: 0.5},
+    {x: 0.68, y: 0.88, r: 6, a: 0.4},
+    {x: 0.90, y: 0.75, r: 4, a: 0.6},
+    {x: 0.75, y: 0.50, r: 3, a: 0.3},
+    {x: 0.85, y: 0.45, r: 4, a: 0.4},
+  ];
+  sparkles.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(w * s.x, h * s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201, 168, 76, ${s.a})`;
+    ctx.fill();
+  });
+
+  // Title
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 28px -apple-system, sans-serif';
+  ctx.fillText(title, 30, h * 0.38);
+
+  // Body
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+  ctx.font = '20px -apple-system, sans-serif';
+  ctx.fillText(body, 30, h * 0.38 + 34);
+}
+
+drawBrandedImage(
+  document.getElementById('expandedCanvas'),
+  'Training Reminder',
+  'You have a "Ball Mastery" session today.'
+);
+</script>
+
+</body>
+</html>
